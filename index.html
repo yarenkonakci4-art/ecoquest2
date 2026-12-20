@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoQuest — Doğa Maceranı Keşfet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo" onclick="showView('home'); return false;">
+                <span class="logo-icon">⛰️</span>
+                <span class="logo-text">EcoQuest</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <button class="nav-btn active" data-view="home" onclick="showView('home')">🏠 Ana Sayfa</button>
+                <button class="nav-btn" data-view="cities" onclick="showView('cities')">📍 Şehirler</button>
+                <button class="nav-btn" data-view="events" onclick="showView('events')">📅 Etkinlikler</button>
+                <button class="nav-btn" data-view="quests" onclick="showView('quests')">✅ Günlük Görevler</button>
+                <button class="nav-btn" data-view="discover" onclick="showView('discover')">🧭 Keşfet</button>
+                <button class="nav-btn" data-view="community" onclick="showView('community')">🤝 Topluluk</button>
+                <button class="nav-btn" data-view="dashboard" onclick="showView('dashboard')">👤 Panel</button>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="points-pill" onclick="openProfileModal()" title="Puan ve Rozet Detayları">
+                    <span>🌿</span>
+                    <strong id="navPoints">0</strong> Puan
+                </button>
+                <button class="btn-outline-sm" id="loginNavBtn" onclick="openAuthModal('login')">Giriş Yap</button>
+                <button class="btn-dark" id="registerNavBtn" onclick="openAuthModal('register')">Üye Ol →</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ANA SAYFA -->
+        <section id="view-home" class="view active">
+            <div class="hero">
+                <div class="container hero-content">
+                    <h1>
+                        Doğa çağırıyor. <span class="leaf-accent">🍃</span><br />
+                        <span class="hero-highlight">Sen de aramıza katıl!</span>
+                    </h1>
+                    <p class="hero-sub">
+                        EcoQuest ile Türkiye'nin dört bir yanındaki doğa etkinliklerini keşfet,
+                        sağlık formlu kaydını oluştur, katılımını kanıtlayarak puan topla.
+                    </p>
+
+                    <div class="search-bar">
+                        <div class="search-input-wrap">
+                            <span>🔍</span>
+                            <input type="text" id="heroSearchInput" placeholder="Şehir, mekan veya etkinlik ara..." />
+                        </div>
+                        <div class="search-divider"></div>
+                        <div class="search-select-wrap">
+                            <span>📍</span>
+                            <select id="heroCitySelect">
+                                <option value="all">Tüm Lokasyonlar (16)</option>
+                            </select>
+                        </div>
+                        <button class="btn-dark" onclick="searchFromHero()">Keşfet →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="stats-strip">
+                    <div class="stat-item">
+                        <span class="stat-icon">🌲</span>
+                        <div><strong>16 Lokasyon</strong><small>Seni Bekliyor</small></div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">📅</span>
+                        <div><strong>Toplam 320</strong><small>Farklı Mekanlı Etkinlik</small></div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🛡️</span>
+                        <div><strong>Kanıtlı Puan</strong><small>Kayıt + Onay Sistemi</small></div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🌿</span>
+                        <div><strong>Kendi Etkinliğini Oluştur</strong><small>Doğayı Paylaş</small></div>
+                    </div>
+                    <div class="stat-slogan">Birlikte daha yeşil bir dünya 🌿</div>
+                </div>
+            </div>
+
+            <div class="container section-block">
+                <div class="section-head">
+                    <h2>📍 Şehirleri Keşfet</h2>
+                    <button class="link-btn" onclick="showView('cities')">Tüm Şehirleri Gör →</button>
+                </div>
+                <div class="cities-preview-grid" id="homeCitiesGrid"></div>
+            </div>
+
+            <div class="container section-block">
+                <div class="section-head">
+                    <h2>🌲 Popüler Etkinlikler</h2>
+                    <button class="link-btn" onclick="showView('events')">Tüm Etkinlikleri Gör →</button>
+                </div>
+                <div class="popular-layout">
+                    <div class="popular-cards-grid" id="homeEventsGrid"></div>
+                    <div class="create-promo-card">
+                        <div>
+                            <span class="promo-icon">✈️</span>
+                            <h3>Kendi Etkinliğini Oluştur!</h3>
+                            <p>Doğayı paylaş, topluluğumuzu büyütmeye katkıda bulun ve +40 puan kazan.</p>
+                            <button class="btn-lime" onclick="openCreateEventModal()">Etkinlik Oluştur →</button>
+                        </div>
+                        <ul class="promo-list">
+                            <li>✅ Ücretsiz Katılım</li>
+                            <li>🛡️ Sağlık & Acil Durum Kaydı</li>
+                            <li>🌱 Doğa Dostu</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ŞEHİRLER -->
+        <section id="view-cities" class="view">
+            <div class="container page-container">
+                <div class="page-header">
+                    <div>
+                        <h1>📍 16 Lokasyonda 320 Doğa Etkinliği</h1>
+                        <p>Her lokasyonda 20 farklı ve etkinliğe uygun mekanda düzenlenen rotaları seç.</p>
+                    </div>
+                </div>
+                <div class="cities-full-grid" id="allCitiesGrid"></div>
+            </div>
+        </section>
+
+        <!-- ETKİNLİKLER -->
+        <section id="view-events" class="view">
+            <div class="container page-container">
+                <div class="page-header">
+                    <div>
+                        <h1>📅 Doğa Etkinlikleri (<span id="eventsCountLabel">320</span>)</h1>
+                        <p>Önce sağlık durumunu içeren kayıt formunu doldur, belgedeki kodla katılımı kanıtlayınca
+                            <strong>25–40 puan</strong> kazan.
+                        </p>
+                    </div>
+                    <button class="btn-dark" onclick="openCreateEventModal()">+ Etkinlik Oluştur</button>
+                </div>
+
+                <div class="filter-bar">
+                    <input type="text" id="eventSearchInput" placeholder="Etkinlik, bölge veya mekan ara..."
+                        oninput="renderEvents()" />
+                    <select id="eventCityFilter" onchange="renderEvents()">
+                        <option value="all">Tüm Lokasyonlar (16)</option>
+                    </select>
+                    <select id="eventCatFilter" onchange="renderEvents()">
+                        <option value="all">Tüm Kategoriler</option>
+                    </select>
+                </div>
+
+                <div class="events-grid" id="eventsGrid"></div>
+            </div>
+        </section>
+
+        <!-- GÜNLÜK GÖREVLER -->
+        <section id="view-quests" class="view">
+            <div class="container page-container">
+                <div class="page-header">
+                    <div>
+                        <h1>✅ Günlük Doğa Görevleri</h1>
+                        <p>Görev başına <strong>5 – 15 puan</strong> kazan.</p>
+                    </div>
+                    <div class="quest-progress-box">
+                        <span id="questProgressText">0 / 8 Görev Tamamlandı</span>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="questProgressFill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="quests-grid" id="questsGrid"></div>
+            </div>
+        </section>
+
+        <!-- KEŞFET -->
+        <section id="view-discover" class="view">
+            <div class="container page-container">
+                <div class="page-header">
+                    <div>
+                        <h1>🧭 Keşfet & Öğren</h1>
+                        <p>12 bilgilendirici kart, 10 belgesel (+5p), çevre bilgi testi (+1p/soru) ve geri dönüşüm oyunu
+                            (+5p).</p>
+                    </div>
+                </div>
+
+                <div class="sub-tabs">
+                    <button class="sub-tab active" data-sub="cards" onclick="switchDiscoverTab('cards')">📚
+                        Bilgilendirici Kartlar (12)</button>
+                    <button class="sub-tab" data-sub="docs" onclick="switchDiscoverTab('docs')">🎬 Doğa Belgeselleri (+5
+                        Puan)</button>
+                    <button class="sub-tab" data-sub="quiz" onclick="switchDiscoverTab('quiz')">🧠 Çevre Bilgi Testi (+1
+                        Puan/Soru)</button>
+                    <button class="sub-tab" data-sub="game" onclick="switchDiscoverTab('game')">♻️ Geri Dönüşüm Oyunu
+                        (+5 Puan)</button>
+                </div>
+
+                <div id="discover-cards" class="discover-panel active">
+                    <div class="info-cards-grid" id="infoCardsGrid"></div>
+                </div>
+                <div id="discover-docs" class="discover-panel">
+                    <div class="docs-grid" id="docsGrid"></div>
+                </div>
+                <div id="discover-quiz" class="discover-panel">
+                    <div class="quiz-box" id="quizBox"></div>
+                </div>
+                <div id="discover-game" class="discover-panel">
+                    <div class="recycle-game-box">
+                        <h3>♻️ Atığı Doğru Kutuya Gönder!</h3>
+                        <p>5 doğru cevapta <strong>+5 Puan</strong> kazan.</p>
+                        <div class="game-item-card">
+                            <div class="game-emoji" id="gameItemEmoji">🧴</div>
+                            <h4 id="gameItemName">Plastik Su Şişesi</h4>
+                            <small id="gameScoreLabel">Doğru: 0 / 5</small>
+                        </div>
+                        <div class="bins-grid">
+                            <button class="bin-btn" onclick="checkRecycle('plastik')">🟡 Plastik</button>
+                            <button class="bin-btn" onclick="checkRecycle('kagit')">🔵 Kağıt / Karton</button>
+                            <button class="bin-btn" onclick="checkRecycle('cam')">🟢 Cam</button>
+                            <button class="bin-btn" onclick="checkRecycle('organik')">🟤 Organik / Kompost</button>
+                        </div>
+                        <div class="game-feedback" id="gameFeedback"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOPLULUK -->
+        <section id="view-community" class="view">
+            <div class="container page-container">
+                <div class="page-header">
+                    <div>
+                        <h1>🤝 EcoQuest Topluluğu</h1>
+                        <p>Kulüplere katıl (<strong>+5 puan</strong>) ve deneyimlerini paylaş.</p>
+                    </div>
+                </div>
+                <div class="community-layout">
+                    <div>
+                        <h2 class="sub-heading">🌿 Doğa Kulüpleri</h2>
+                        <div class="clubs-grid" id="clubsGrid"></div>
+                    </div>
+                    <div>
+                        <h2 class="sub-heading">💬 Topluluk Akışı</h2>
+                        <div class="post-composer">
+                            <textarea id="postInput" rows="3" placeholder="Bugün doğa için ne yaptın?"></textarea>
+                            <button class="btn-dark" onclick="addCommunityPost()">Paylaş →</button>
+                        </div>
+                        <div class="feed-list" id="feedList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KULLANICI PANELİ -->
+        <section id="view-dashboard" class="view">
+            <div class="container page-container">
+                <div class="page-header">
+                    <div class="dash-user-head">
+                        <div class="dash-avatar" id="dashAvatar">🌿</div>
+                        <div>
+                            <h1 id="dashUserName">Misafir Doğa Sever</h1>
+                            <p id="dashUserEmail">Misafir mod • Giriş yap veya üye ol</p>
+                        </div>
+                    </div>
+                    <div class="dash-actions">
+                        <button class="btn-outline" onclick="openAuthModal('login')">Giriş Yap</button>
+                        <button class="btn-outline" onclick="openAuthModal('register')">Üye Ol</button>
+                        <button class="btn-outline" id="dashPassBtn" onclick="openChangePasswordModal()"
+                            style="display:none;">Şifre Değiştir</button>
+                        <button class="btn-dark" id="dashLogoutBtn" onclick="logoutUser()" style="display:none;">Çıkış
+                            Yap</button>
+                    </div>
+                </div>
+
+                <div class="dash-stats-grid">
+                    <div class="dash-stat-card"><small>Rütbe</small><strong id="dashRank">🌱 Tohum</strong></div>
+                    <div class="dash-stat-card"><small>Toplam Puan</small><strong id="dashPoints">0</strong></div>
+                    <div class="dash-stat-card"><small>Kayıt / Kanıt</small><strong id="dashEventsCount">0 / 0</strong>
+                    </div>
+                    <div class="dash-stat-card"><small>Görev / Kulüp</small><strong id="dashQuestsClubs">0 / 0</strong>
+                    </div>
+                </div>
+
+                <div class="dash-avatar-bar">
+                    <span>Avatar Seç:</span>
+                    <div class="avatar-choices">
+                        <button type="button" class="avatar-btn" onclick="setAvatar('🌿')">🌿</button>
+                        <button type="button" class="avatar-btn" onclick="setAvatar('🏔️')">🏔️</button>
+                        <button type="button" class="avatar-btn" onclick="setAvatar('🦉')">🦉</button>
+                        <button type="button" class="avatar-btn" onclick="setAvatar('🌸')">🌸</button>
+                        <button type="button" class="avatar-btn" onclick="setAvatar('🌎')">🌎</button>
+                    </div>
+                </div>
+
+                <div class="dash-panel" style="margin-bottom: 20px;">
+                    <div class="panel-head-row">
+                        <h3>👤 Profil Bilgilerim</h3>
+                        <label class="btn-outline" style="cursor:pointer; font-size:0.85rem;">
+                            📷 Fotoğraf Yükle
+                            <input type="file" id="profilePhotoInput" accept="image/*" style="display:none;"
+                                onchange="uploadProfilePhoto(event)" />
+                        </label>
+                    </div>
+                    <form id="dashProfileForm" onsubmit="saveProfileInfo(event)" class="profile-inline-form">
+                        <div class="form-row-2">
+                            <div><label>Ad Soyad</label><input type="text" id="profName" required /></div>
+                            <div><label>E-posta</label><input type="email" id="profEmail" required /></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div><label>Telefon</label><input type="tel" id="profPhone" placeholder="05XX XXX XX XX" />
+                            </div>
+                            <div><label>Lokasyon</label><select id="profCity"></select></div>
+                        </div>
+                        <div><label>Kısa Hakkımda (Bio)</label><textarea id="profBio" rows="2"></textarea></div>
+                        <div style="display:flex; justify-content:flex-end;"><button type="submit"
+                                class="btn-dark">Bilgileri Kaydet</button></div>
+                    </form>
+                </div>
+
+                <div class="dash-grid">
+                    <div class="dash-panel">
+                        <h3>📅 Etkinlik Kayıtlarım & Kanıt Durumu</h3>
+                        <ul class="dash-list" id="dashEventsList"></ul>
+                    </div>
+                    <div class="dash-panel">
+                        <h3>✅ Tamamlanan Görevler & Kulüpler</h3>
+                        <ul class="dash-list" id="dashActivityList"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AYRI GİRİŞ YAP / ÜYE OL MODALI -->
+    <div class="modal-backdrop" id="authModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="authModalTitle">Giriş Yap</h3>
+                <button class="close-btn" onclick="closeModal('authModal')">✕</button>
+            </div>
+            <div class="auth-switch">
+                <button type="button" class="sub-tab active" id="tabLogin" onclick="setAuthMode('login')">Giriş
+                    Yap</button>
+                <button type="button" class="sub-tab" id="tabRegister" onclick="setAuthMode('register')">Üye Ol</button>
+            </div>
+
+            <form id="loginForm" onsubmit="submitLogin(event)">
+                <label>E-posta</label>
+                <input type="email" id="loginEmail" required placeholder="ornek@ecoquest.com" />
+                <label>Şifre</label>
+                <input type="password" id="loginPass" required placeholder="••••••••" />
+                <div class="modal-footer"><button type="submit" class="btn-dark" style="width:100%">Giriş Yap</button>
+                </div>
+            </form>
+
+            <form id="registerForm" onsubmit="submitRegister(event)" style="display:none;">
+                <label>Ad Soyad</label>
+                <input type="text" id="regAuthName" required placeholder="Örn: Zeynep Yılmaz" />
+                <label>E-posta</label>
+                <input type="email" id="regAuthEmail" required placeholder="ornek@ecoquest.com" />
+                <label>Şifre</label>
+                <input type="password" id="regAuthPass" required minlength="6" placeholder="En az 6 karakter" />
+                <div class="modal-footer"><button type="submit" class="btn-dark" style="width:100%">Üye Ol & Hesap
+                        Oluştur</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ETKİNLİK KAYIT & SAĞLIK FORMU -->
+    <div class="modal-backdrop" id="eventRegModal">
+        <div class="modal-card modal-wide">
+            <div class="modal-head">
+                <h3>📝 Etkinlik Kayıt & Sağlık Formu</h3>
+                <button class="close-btn" onclick="closeModal('eventRegModal')">✕</button>
+            </div>
+            <div class="reg-event-summary" id="regEventSummary"></div>
+            <form id="eventRegForm" onsubmit="submitEventRegistration(event)">
+                <div class="form-row-2">
+                    <div><label>Ad Soyad *</label><input type="text" id="regFullName" required /></div>
+                    <div><label>Telefon *</label><input type="tel" id="regPhone" required
+                            placeholder="05XX XXX XX XX" /></div>
+                </div>
+                <div class="form-row-2">
+                    <div><label>Acil Durum Kişisi *</label><input type="text" id="regEmergencyName" required /></div>
+                    <div><label>Acil Durum Telefonu *</label><input type="tel" id="regEmergencyPhone" required /></div>
+                </div>
+                <div class="form-row-2">
+                    <div>
+                        <label>Kan Grubu</label>
+                        <select id="regBloodType">
+                            <option value="Belirtilmedi">Belirtilmedi</option>
+                            <option value="A Rh+">A Rh+</option>
+                            <option value="A Rh-">A Rh-</option>
+                            <option value="B Rh+">B Rh+</option>
+                            <option value="B Rh-">B Rh-</option>
+                            <option value="AB Rh+">AB Rh+</option>
+                            <option value="AB Rh-">AB Rh-</option>
+                            <option value="0 Rh+">0 Rh+</option>
+                            <option value="0 Rh-">0 Rh-</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Kondisyon Seviyesi *</label>
+                        <select id="regFitness" required>
+                            <option value="Başlangıç">Başlangıç</option>
+                            <option value="Orta">Orta</option>
+                            <option value="İleri">İleri</option>
+                        </select>
+                    </div>
+                </div>
+                <label>Sağlık Durumu / Alerji / İlaç</label>
+                <textarea id="regHealthNotes" rows="2"
+                    placeholder="Varsa astım, alerji, tansiyon vb. yazın."></textarea>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="regConsent" required />
+                    <span>Sağlık beyanımın doğru olduğunu ve etkinlik kurallarına uyacağımı onaylıyorum. *</span>
+                </label>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline" onclick="closeModal('eventRegModal')">Vazgeç</button>
+                    <button type="submit" class="btn-dark">Kaydı Tamamla & Belge Al →</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- KAYIT BELGESİ & KANIT -->
+    <div class="modal-backdrop" id="eventTicketModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>🎫 Etkinlik Kayıt Belgesi</h3>
+                <button class="close-btn" onclick="closeModal('eventTicketModal')">✕</button>
+            </div>
+            <div id="ticketContent"></div>
+        </div>
+    </div>
+
+    <!-- PUAN ÖZETİ -->
+    <div class="modal-backdrop" id="profileModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>🌿 Puan & Rozet Detayları</h3>
+                <button class="close-btn" onclick="closeModal('profileModal')">✕</button>
+            </div>
+            <div class="profile-summary">
+                <div class="rank-badge" id="profileRankBadge">🌱 Tohum</div>
+                <h2 id="profileTotalPoints">0 Puan</h2>
+                <p id="profileNextRank">Fidan rütbesine 50 puan kaldı</p>
+            </div>
+            <div class="points-breakdown">
+                <div class="pb-row"><span>📅 Kanıtlanan Etkinlikler</span><strong id="pbEvents">0 p</strong></div>
+                <div class="pb-row"><span>✅ Günlük Görevler</span><strong id="pbQuests">0 p</strong></div>
+                <div class="pb-row"><span>🎬 Belgeseller</span><strong id="pbDocs">0 p</strong></div>
+                <div class="pb-row"><span>🧠 Bilgi Testi</span><strong id="pbQuiz">0 p</strong></div>
+                <div class="pb-row"><span>♻️ Geri Dönüşüm Oyunu</span><strong id="pbGame">0 p</strong></div>
+                <div class="pb-row"><span>🤝 Kulüpler</span><strong id="pbClubs">0 p</strong></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" onclick="resetProgress()">Sıfırla</button>
+                <button class="btn-dark" onclick="closeModal('profileModal')">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ETKİNLİK OLUŞTUR -->
+    <div class="modal-backdrop" id="createEventModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>🌲 Yeni Etkinlik Oluştur</h3>
+                <button class="close-btn" onclick="closeModal('createEventModal')">✕</button>
+            </div>
+            <form id="createEventForm" onsubmit="submitNewEvent(event)">
+                <label>Etkinlik Adı</label><input type="text" id="newEvTitle" required />
+                <label>Lokasyon</label><select id="newEvCity" required></select>
+                <label>Mekan</label><input type="text" id="newEvVenue" required />
+                <label>Kategori</label>
+                <select id="newEvCat">
+                    <option value="Doğa Yürüyüşü">Doğa Yürüyüşü</option>
+                    <option value="Kamp">Kamp</option>
+                    <option value="Bisiklet">Bisiklet</option>
+                    <option value="Fidan Dikimi">Fidan Dikimi</option>
+                    <option value="Kıyı Temizliği">Kıyı Temizliği</option>
+                    <option value="Atölye">Atölye</option>
+                </select>
+                <label>Tarih</label><input type="date" id="newEvDate" required />
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline" onclick="closeModal('createEventModal')">Vazgeç</button>
+                    <button type="submit" class="btn-dark">Yayınla (+40 Puan)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
